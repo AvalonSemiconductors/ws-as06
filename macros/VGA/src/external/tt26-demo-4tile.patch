@@ -36,17 +36,10 @@ index 42dce4b..c540279 100644
  
  	assign uio_oe = 1 << 7;
 diff --git a/src/trace_state_rs.sv b/src/trace_state_rs.sv
-index e5418bb..d054e9c 100644
+index e5418bb..ff5a722 100644
 --- a/src/trace_state_rs.sv
 +++ b/src/trace_state_rs.sv
-@@ -10,15 +10,32 @@ module carry_save_adder #( BITS=8 ) (
- 		output wire [BITS-1:0] s, c
- 	);
- 
-+	wire [BITS-1:0] temp;
- 	genvar i;
- 	generate
- 		for (i = 0; i < BITS; i++) begin
+@@ -16,9 +16,21 @@ module carry_save_adder #( BITS=8 ) (
  `ifdef PURE_RTL
  			assign {c[i], s[i]} = x[i] + y[i] + z[i];
  `else
@@ -61,14 +54,10 @@ index e5418bb..d054e9c 100644
 +				.C(z[i]),
 +				.Y(c[i])
 +			);
-+			gf180mcu_as_sc_mcu7t3v3__xor2_2 full_adder_sum1(
++			gf180mcu_as_sc_mcu7t3v3__xor3_2 full_adder_sum(
 +				.A(x[i]),
 +				.B(y[i]),
-+				.Y(temp[i])
-+			);
-+			gf180mcu_as_sc_mcu7t3v3__xor2_2 full_adder_sum2(
-+				.A(z[i]),
-+				.B(temp[i]),
++				.C(z[i]),
 +				.Y(s[i])
  			);
  `endif

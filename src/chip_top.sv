@@ -388,6 +388,14 @@ module chip_top #(
 	wire [5:0] fl_rv32i_port_out;
 	wire [11:0] fl_rv32i_dac;
 	
+	wire [45:0] io_out_bb;
+	wire [45:0] io_oe_bb;
+	wire [11:0] dac_bb;
+	
+	wire [45:0] as2650_io_out;
+	wire [45:0] as2650_io_oe;
+	wire [11:0] as2650_dac;
+	
 	reg [45:0] io_out_sel;
 	reg [45:0] io_oe_sel;
 	reg [45:0] io_cs_sel;
@@ -433,7 +441,7 @@ module chip_top #(
 			io_oe_sel = io_oe_riscv;
 			io_out_sel = io_out_riscv;
 			daci0 = dac_riscv;
-			io_pu_sel = {2'b00, bidir_CORE2PAD_IE[43:40], 37'h0, 1'b0, 2'b11};
+			io_pu_sel = {2'b10, bidir_CORE2PAD_IE[43:40], 37'h0, 1'b0, 2'b11};
 			io_pd_sel = 0;
 			io_sl_sel = {1'b0, 1'b1, 44'h0};
 		end else if(is_vga) begin
@@ -456,6 +464,8 @@ module chip_top #(
 			io_sl_sel[10:9] = io_oe_usb[1:0] & ~io_in_buffered[26:25];
 			io_pu_sel[26:25] = 2'b00;
 			io_pd_sel[26:25] = 2'b11;
+			io_pd_sel[1] = 1'b1;
+			io_pu_sel[1] = 1'b0;
 		end else if(design_sel == 10) begin
 			io_out_sel = io_out_mcpu;
 			io_oe_sel = {io_oe_mcpu[9:4], 2'b11, io_oe_mcpu[3], 2'b11, 16'hFFFF, {16{io_oe_mcpu[2]}}, 1'b0, io_oe_mcpu[1:0]};
@@ -465,8 +475,9 @@ module chip_top #(
 			daci0 = mcpu_dac;
 		end else if(sel_fl_vga3) begin
 			io_oe_sel[4:0] = 5'b11100;
+			io_oe_sel[8] = 1'b1;
 			io_out_sel[4] = fl_vga3_vsync;
-			io_out_sel[3] = fl_vga3_hsync;
+			io_out_sel[8] = fl_vga3_hsync;
 			daci1 = {fl_vga3_rgb[23:16], fl_vga3_rgb[23:20]};
 			daci2 = {fl_vga3_rgb[15:8], fl_vga3_rgb[15:12]};
 			daci3 = {fl_vga3_rgb[7:0], fl_vga3_rgb[7:4]};
@@ -477,6 +488,15 @@ module chip_top #(
 			io_pd_sel = {~fl_rv32i_port_dir, 38'h0, 2'b11};
 			io_pu_sel = {43'h0, 1'b1, 2'b0};
 			daci0 = fl_rv32i_dac;
+		end else if(design_sel == 5'h1B) begin
+			io_oe_sel = io_oe_bb;
+			io_out_sel = io_out_bb;
+			daci0 = dac_bb;
+		end else if(design_sel == 5'h1A) begin
+			io_oe_sel = as2650_io_oe;
+			io_out_sel = as2650_io_out;
+			daci0 = as2650_dac;
+			io_pu_sel = 0;
 		end
 	end
 	
@@ -658,6 +678,55 @@ module chip_top #(
 		.port_out(fl_rv32i_port_out),
 		.port_dir(fl_rv32i_port_dir),
 		.dac(fl_rv32i_dac)
+	);
+	
+	(* keep *)
+	bb bb(
+	`ifdef USE_POWER_PINS
+		.VSS(VSS),
+		.VDD(VDD),
+	`endif
+		.clk_i(clk_PAD2CORE),
+		.rst_override_n(design_sel == 5'h1B),
+		.io_in(io_in_buffered[13:0]),
+		.io_out(io_out_bb),
+		.io_oe(io_oe_bb),
+		.dac(dac_bb)
+	);
+	
+	wire [8:0] ram_addr;
+	wire [7:0] ram_d;
+	wire [15:0] ram_we;
+	wire [127:0] ram_q;
+	(* keep *)
+	SP6TSRAM_512x128_16we ram(
+	`ifdef USE_POWER_PINS
+		.vss(VSS),
+		.vdd(VDD),
+	`endif
+		.a(ram_addr),
+		.d({ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d, ram_d}),
+		.we(ram_we),
+		.clk(clk_PAD2CORE),
+		.q(ram_q)
+	);
+	
+	(* keep *)
+	wrapped_as2650 wrapped_as2650(
+	`ifdef USE_POWER_PINS
+		.VSS(VSS),
+		.VDD(VDD),
+	`endif
+		.clk_i(clk_PAD2CORE),
+		.rst_override_n(design_sel == 5'h1A),
+		.io_in(io_in_buffered),
+		.io_out(as2650_io_out),
+		.io_oe(as2650_io_oe),
+		.ram_addr(ram_addr),
+		.ram_d(ram_d),
+		.ram_we(ram_we),
+		.ram_q(ram_q),
+		.dac(as2650_dac)
 	);
 	
 	(* keep *) avali avali ();

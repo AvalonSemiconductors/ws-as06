@@ -91,7 +91,9 @@ module as65x(
 	output [45:0] io_out,
 	output [45:0] io_oe,
 	
-	input select_6502
+	input select_6502,
+	
+	output [11:0] dac
 );
 
 reg [7:0] DDR;
@@ -355,6 +357,8 @@ assign A_o = delay_addr ? A_o_delayed : A_o_raw;
 assign RWn = delay_control ? RWn_delayed : RWn_raw;
 
 wire rst_n = rst_override_n && (select_6502 ? io_in[7] : io_in[4]);
+wire [7:0] test;
+assign dac = 12'hFFF - {test, test[7:4]};
 
 cpu65 cpu(
 	.PH0IN(clk_i),
@@ -380,7 +384,8 @@ cpu65 cpu(
 	.sync_rdy(io_in[27]), //Turned OFF by bonding to ground
 	.rdy_writes(!(select_6502 ? io_in[2] : io_in[7])), //Turned ON by bonding to ground
 	.do_latency(select_6502 ? io_in[3] : io_in[5]), //Turned OFF by bonding to ground
-	.bonus_outputs(bonus_outputs)
+	.bonus_outputs(bonus_outputs),
+	.test(test)
 );
 
 always @(negedge clk_i) begin

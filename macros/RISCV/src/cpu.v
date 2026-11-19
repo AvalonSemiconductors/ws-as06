@@ -261,6 +261,7 @@ always @(*) begin
 		12'hBC2: csr_rval = {29'h0, 1'b1, O, uart_reloc};
 		12'hBC3: csr_rval = timer;
 		12'hBC4: csr_rval = timermatch;
+		12'hBC5: csr_rval = {20'h0, dac};
 		12'h139: csr_rval = uart_busy ? 32'hFFFFFFFF : 32'h0;
 		12'h140: csr_rval = uart_hb ? {uart_parerr, 23'h0, uart_dout} : 32'hFFFFFFFF;
 		12'h142: csr_rval = {14'h0000, uart_partype, uart_paren, uart_divisor};
@@ -499,6 +500,7 @@ always @(posedge clk_i) begin
 										end
 										12'hBC3: timer <= csr_wval;
 										12'hBC4: timermatch <= csr_wval;
+										12'hBC5: dac <= csr_wval[11:0];
 										12'h139: begin //Silence simulator warnings
 										end
 										12'hFC5: begin

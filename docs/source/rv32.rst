@@ -1,0 +1,343 @@
+.. _rv32:
+
+RISC-V
+======
+
+This design is a RISC-V, ``rv32ima_zicsr_smrnmi`` processor with some built-in peripherals that is pinout and bus-signaling compatible with the FeatherLane RV32I macro on the same die.
+
+---------------
+Pad Assignments
+---------------
+
+.. list-table:: Pad description
+    :name: rv32-pad-description
+    :header-rows: 1
+
+    * - Pad
+      - Name
+      - Type
+      - Summary
+    * - ``bidir[0]``
+      - ``IRQn``
+      - I (PU)
+      - Interrupt request input, level-triggered
+    * - ``bidir[1]``
+      - ``RXD``
+      - I (PU)
+      - UART Receive Data input
+    * - ``bidir[2]``
+      - ``RSTn``
+      - I (PU)
+      - Active-low reset input
+    * - ``bidir[18:3]``
+      - ``D[15:0]``
+      - IO
+      - Bi-directional data bus
+    * - ``bidir[34:19]``
+      - ``A[15:0]``
+      - O
+      - Address bus output
+    * - ``bidir[35]``
+      - ``ALE``
+      - O
+      - Active-high Address Latch Enable for most-significant address bits
+    * - ``bidir[36]``
+      - ``HIWEb``
+      - O
+      - Active-low write-enable for MSB
+    * - ``bidir[37]``
+      - ``LOWEb``
+      - O
+      - Active-low write-enable for LSB
+    * - ``bidir[38]``
+      - ``OEb``
+      - O
+      - Active-low output-enable for both MSB and LSB
+    * - ``bidir[39]``
+      - ``MLn``
+      - O
+      - Memory lock - indicates a read-modify-write memory access is in progress
+    * - ``bidir[43:40]``
+      - ``PORT[3:0]``
+      - IO
+      - General-purpose GPIO port bits with pull-down when configured as inputs
+    * - ``bidir[44]``
+      - ``TXD``
+      - O
+      - UART Transmit Data output
+    * - ``bidir[45]``
+      - ``NMIn``
+      - I (PU)
+      - Non-Maskable Interrupt input, edge-triggered
+    * - ``analog[0]``
+      - ``DAC``
+      - O
+      - DAC Output
+
+-------------
+Bus Interface
+-------------
+
+Basic Bus Cycle
+---------------
+
+.. wavedrom::
+
+    {signal: [
+    {name: 'CLK', wave: 'lhlhlhlhlhlhlhl'},
+    {name: 'ALE', wave: '010............'},
+    {name: 'OEb', wave: '1..0...1.......'},
+    {name: 'LOWEb', wave: '1........0101..'},
+    {name: 'HIWEb', wave: '1........0101..'},
+    {name: 'A[15:0]', wave: '5..6.7.x.6.7.x.', data: 'PC[30:16] PC[15:0] PC[15:0]+1 addr[15:0] addr[15:0]+1'},
+    {name: 'D[15:0]', wave: 'z..3.4.z.3.4.z.', data: 'instr[15:0] instr[31:0] data[15:0] data[31:0]'}
+    ],config: { hscale: 1 }}
+
+-----------
+Peripherals
+-----------
+
+GPIO Port
+---------
+
+A 4-bit GPIO port with individually programmable port directions is provided. Pins configured as inputs automatically have a pull-down enabled as well. It is accessed through the following non-standard CSRs:
+
+``ddr`` - Data Direction Register - ``'hBC0``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "DDR", "bits": 4}],
+       "config": {"hspace": 600}
+     }
+
+``port`` - Port Register - ``'hBC1``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "PORT", "bits": 4}],
+       "config": {"hspace": 600}
+     }
+
+The bits in ``ddr`` set the direction of the GPIO pins: a one sets that pin to an output while a zero sets that port to a high-impedance input. Writing ``port`` will then set the high or low state of all pins configured as output while reading ``port`` returns a mix of the current output states of the output pins and the current input levels of the input pins.
+
+DAC
+---
+
+A 12-bit DAC is available through the following non-standard CSR. The bits in ``dac`` determine the voltage of the the ``DAC`` output pin, with the output voltage being roughly given by ``V = VDD * (1 - DAC/4096)``.
+
+``dac`` - DAC Value Register - ``'hBC5``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "dac", "bits": 12},{"type": 1, "bits": 20}],
+       "config": {"hspace": 600}
+     }
+
+UART
+----
+
+Both pad-out variants provide pads for a UART serial port.
+
+The UART is usable through the following non-standard CSRs:
+
+``ustat/utx`` - UART Status - ``'h139``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "USTAT / UTX", "bits": 32}],
+       "config": {"hspace": 600}
+     }
+
+This CSR reads ``'hFFFFFFFF`` if  the UART transmitter is busy and no new characters can be sent right now. Otherwise, if the transmitter is idle, it reads zero.
+
+If written to, the least-significant 8 bits of the written value are captured and sent to the UART transmitter to be serially transmitted on ``TXD``. The transmitter enters the busy state until transmission is complete.
+
+``urx`` - UART Receive - ``'h140``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "URX", "bits": 31},{"name": "PARERR", "bits": 1}],
+       "config": {"hspace": 600}
+     }
+
+If read, this CSR reads the current 8-bit, zero-padded value in the UART receive buffer, if one is available. If the receive buffer is empty, it reads ``'hFFFFFFFF``. Reading this register clears the receive buffer. The state of the most-significant bit of this CSRs value, ``PARERR``, indicates if the last received value failed its parity check. This bit is only valid if ``PAREN`` was set when the value in ``URX`` was received.
+
+``udiv`` - UART Clock Divisor and settings - ``'h142``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "UDIV", "bits": 16},{"name": "PAREN", "bits": 1},{"name": "PARTYPE", "bits": 1},{"type": 1, "bits": 14}],
+       "config": {"hspace": 600}
+     }
+
+This CSR defines the amount by which the processor clock is divided to arrive at the UART bitclock as well as if parity is enabled. The UART bitclock will be equal to ``CPU clock / (UDIV + 1)``. Upon reset, its value is set to 88, which approximately equals a 115200 bitrate at an input clock of 10MHz. If ``PAREN`` is set to a one, the UART generates and checks a parity bit. When set, ``PARTYPE`` determines the type of parity. If it is set, parity is odd, otherwise, parity is even.
+
+Interrupt-capable timer
+-----------------------
+
+A single 32-bit presetable timer allows for generation of regular interrupts on the processor. The timer will count up from zero until it reaches or exceeds the value defined in ``itimermatch``, at which point it will reset to zero and also generate a regular interrupt if the corresponding interrupt enable is set.
+
+The timer value can be read out and set at any time by accessing its CSR. As such, it is also possible to use it as a general-purpose timer under software control.
+
+The following non-standard CSRs control timer operation:
+
+``itimer`` - Timer value - ``'hBC3``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "itimer", "bits": 32}],
+       "config": {"hspace": 600}
+     }
+
+``itimermatch`` - Timer compare match - ``'BC4``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "itimermatch", "bits": 32}],
+       "config": {"hspace": 600}
+     }
+
+----------
+Pseudo-RNG
+----------
+
+A LFSR-based PRNG is constantly being updated at every clock edge and its current value can be read from this non-standard CSR:
+
+``rng`` - PRNG value - ``'hFC7``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "rng", "bits": 32}],
+       "config": {"hspace": 600}
+     }
+
+-------------
+Standard CSRs
+-------------
+
+.. list-table:: List of standard CSRs present in this RISC-V core (excluding ones related to interrupts)
+    :name: rv32-standard-csrs
+    :header-rows: 1
+
+    * - Name
+      - Address
+      - Contents
+    * - ``mvendorid``
+      - ``'hF11``
+      - Zero
+    * - ``misa``
+      - ``'h301``
+      - ``'h00401101``
+    * - ``mhartid``
+      - ``'hF14``
+      - Zero
+    * - ``marchid``
+      - ``'hF12``
+      - ``'h82500621``
+    * - ``mimpid``
+      - ``'hF13``
+      - ``'h110``
+    * - ``mcycle``
+      - ``'hB00``
+      - Clock cycles since reset - LSBs
+    * - ``mcycleh``
+      - ``'hB80``
+      - Clock cycles since reset - MSBs
+    * - ``cycle``
+      - ``'hC00``
+      - Clock cycles since reset - LSBs
+    * - ``cycleh``
+      - ``'hC80``
+      - Clock cycles since reset - MSBs
+    * - ``minstret``
+      - ``'hB02``
+      - Retired instructions since reset - LSBs
+    * - ``minstreth``
+      - ``'hB82``
+      - Retired instructions since reset - MSBs
+    * - ``instret``
+      - ``'hC02``
+      - Retired instructions since reset - LSBs
+    * - ``instreth``
+      - ``'hC82``
+      - Retired instructions since reset - MSBs
+
+---------------
+``cpuconf`` CSR
+---------------
+
+A non-standard CSR called ``cpuconf`` exists to configure the operation of the core. It contains three bits. In order, these are:
+
+``uart_reloc``: only present for backwards-compatibility with the previous version of this core and has no effect here.
+
+``O``: general-purpose flag that can be arbitrarily set and reset, only present for backwards-compatibility with the previous version of this core.
+
+``bus_extend``: hard-wired to logic one, only present for backwards-compatibility with the previous versions of this core.
+
+All bits except ``bus_extend`` in this CSR are zero after reset.
+
+``cpuconf`` - CPU Configuration - ``'hBC2``
+
+.. wavedrom::
+
+     { "reg": [
+       {"name": "uart_reloc", "bits": 1},{"name": "O", "bits": 1},{"name": "bus_extend", "bits": 1},{"type": 1, "bits": 5}],
+       "config": {"hspace": 600}
+     }
+
+------------------
+Interrupts / Traps
+------------------
+
+Interrupts on the core are compliant with RISC-V specs. The interrupt vector address is fetched from the standard ``mnvec`` CSR. The Non-Maskable interrupt spec specifies the source of the vector address to be implementation defined. A non-standard CSR named ``mtvec`` at address ``'h305`` is used here and functions identically to ``mnvec``.
+
+For regular interrupts, the CSRs ``mnvec``, ``mcause``, ``mscratch``, ``mie``, ``mip``, ``mepc``, ``mstatus`` and ``mstatush`` are present, as well as the ``mret`` and ``wfi`` instructions.
+
+As only two asynchronous sources of interrupts exist (``IRQn`` pin and timer interrupt), only the relevant bits are implemented, i.e. ``meie`` and ``mtie`` in ``mie``, with the rest hard-wired to zero.
+
+.. list-table:: Implemented CSR bits
+    :name: rv32-implement-csr-bits-1
+    :header-rows: 1
+
+    * - CSR
+      - Bits
+    * - ``mie``
+      - ``meie``, ``mtie``
+    * - ``mip``
+      - ``meip``, ``mtip``
+    * - ``mstatus``
+      - ``mie``, ``mpie``
+    * - ``mstatush``
+      - ``mdt``
+
+The ``mcause`` CSR contains one of three values according to the source of the interrupt:
+
+.. list-table:: Possible ``mcause`` values
+    :name: rv32-possible-mcause-values
+    :header-rows: 1
+
+    * - Source
+      - Value
+    * - ``IRQn`` pin
+      - ``'h80000001``
+    * - Timer interrupt
+      - ``'h80000002``
+    * - Breakpoint
+      - ``'h00000004``
+
+The breakpoint interrupt is caused immediately by execution of a ``ebreak 3`` instruction, no matter the current interrupt enable status.
+
+If multiple interrupts are pending concurrently, they are served according to this priority (most significant first): Breakpoint -> Timer -> ``IRQn`` pin.
+
+For NMIs, the CSRs ``mncause``, ``mnscratch``, ``mnepc`` and ``mnstatus`` are present, as well as the ``mnret`` instruction.
+
+``mncause`` always reads ``'h80000000`` and only the bit ``NMIE`` is implemented in ``mnstatus``. All other bits are hard-wired to zero.

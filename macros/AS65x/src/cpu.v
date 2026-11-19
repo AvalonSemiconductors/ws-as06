@@ -37,7 +37,8 @@ module cpu65(
 	input rdy_writes,
 	input do_latency,
 	
-	output [3:0] bonus_outputs
+	output [3:0] bonus_outputs,
+	output [7:0] test
 );
 
 `ifdef BENCH
@@ -67,6 +68,9 @@ reg [1:0] rmw_state;
 reg [2:0] chirp_ptr;
 reg [6:0] chirpchar;
 reg [37:0] rng;
+reg test_enable;
+reg test_reg;
+assign test = (test_reg ? Y : A) | {8{test_enable}};
 
 reg irqn_sync;
 reg nmin_sync;
@@ -388,6 +392,7 @@ always @(negedge PH0IN) begin
 		ireg <= 0;
 		break_fetched <= 0;
 		rmw_state <= 0;
+		test_enable <= 0;
 	end else if(rdy_actual) begin
 		rmw_state <= {rmw_state[0], 1'b0};
 		state <= {state[5:0], 1'b0};
@@ -532,7 +537,8 @@ always @(negedge PH0IN) begin
 		
 		end
 		if(ireg == 8'h72 && state[1]) begin
-		
+			test_enable <= A[0];
+			test_reg <= A[1];
 		end
 	end
 end

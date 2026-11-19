@@ -215,3 +215,32 @@ if { [info exists ::env(SRAM_DEFINE)] } {
     # Config for 5V SRAM
     #source [file join [file dirname [info script]] "pdn_5v_sram.tcl"]
 }
+
+define_pdn_grid \
+    -macro \
+    -instances "ram" \
+    -name sram_macro \
+    -starts_with POWER \
+    -halo "$::env(PDN_HORIZONTAL_HALO) $::env(PDN_VERTICAL_HALO)"
+
+add_pdn_connect \
+    -grid sram_macro \
+    -layers "$::env(PDN_VERTICAL_LAYER) $::env(PDN_HORIZONTAL_LAYER)"
+
+add_pdn_connect \
+    -grid sram_macro \
+    -layers "$::env(PDN_HORIZONTAL_LAYER) Metal3"
+    
+add_pdn_connect \
+    -grid sram_macro \
+    -layers "Metal4 Metal3"
+
+add_pdn_stripe \
+    -grid sram_macro \
+    -layer Metal4 \
+    -width 1.36 \
+    -offset 0.68 \
+    -spacing 0.28 \
+    -pitch 300.0 \
+    -starts_with GROUND \
+    -number_of_straps 7

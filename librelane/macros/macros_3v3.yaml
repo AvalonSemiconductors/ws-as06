@@ -206,7 +206,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/VGA/runs/latest/final/lib/nom_tt_025C_3v30/vga__nom_tt_025C_3v30.lib
     instances:
       vga:
-        location: [550, 1750]
+        location: [550, 1775]
         orientation: N
   as65x:
     gds:
@@ -301,7 +301,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/MCPU32/runs/latest/final/lib/nom_tt_025C_3v30/wrapped_mcpu__nom_tt_025C_3v30.lib
     instances:
       wrapped_mcpu:
-        location: [1600, 4200]
+        location: [1595, 4200]
         orientation: N
   td:
     gds:
@@ -331,3 +331,71 @@ MACROS:
       fl_rv32i:
         location: [1800, 2800]
         orientation: N
+  SP6TSRAM_512x128_16we:
+    gds:
+      - dir::../macros/RAM/gds/SP6TSRAM_512x128_16we.gds
+    lef:
+      - dir::../macros/RAM/lef/SP6TSRAM_512x128_16we.lef
+    vh:
+      - dir::../macros/RAM/verilog/SP6TSRAM_512x128_16we.v
+    instances:
+      ram:
+        location: [1250, 600]
+        orientation: N
+  wrapped_as2650:
+    gds:
+      - dir::../macros/AS2650/runs/latest/final/gds/wrapped_as2650.gds
+    lef:
+      - dir::../macros/AS2650/runs/latest/final/lef/wrapped_as2650.lef
+    pnl:
+      - dir::../macros/AS2650/runs/latest/final/pnl/wrapped_as2650.pnl.v
+    nl:
+      - dir::../macros/AS2650/runs/latest/final/nl/wrapped_as2650.nl.v
+    spef:
+      min_*: dir::../macros/AS2650/runs/latest/final/spef/min/wrapped_as2650.min.spef
+      nom_*: dir::../macros/AS2650/runs/latest/final/spef/nom/wrapped_as2650.nom.spef
+      max_*: dir::../macros/AS2650/runs/latest/final/spef/max/wrapped_as2650.max.spef
+    lib:
+      max_ff_n40C_3v60: dir::../macros/AS2650/runs/latest/final/lib/max_ff_n40C_3v60/wrapped_as2650__max_ff_n40C_3v60.lib
+      max_ss_125C_3v00: dir::../macros/AS2650/runs/latest/final/lib/max_ss_125C_3v00/wrapped_as2650__max_ss_125C_3v00.lib
+      max_tt_025C_3v30: dir::../macros/AS2650/runs/latest/final/lib/max_tt_025C_3v30/wrapped_as2650__max_tt_025C_3v30.lib
+      min_ff_n40C_3v60: dir::../macros/AS2650/runs/latest/final/lib/min_ff_n40C_3v60/wrapped_as2650__min_ff_n40C_3v60.lib
+      min_ss_125C_3v00: dir::../macros/AS2650/runs/latest/final/lib/min_ss_125C_3v00/wrapped_as2650__min_ss_125C_3v00.lib
+      min_tt_025C_3v30: dir::../macros/AS2650/runs/latest/final/lib/min_tt_025C_3v30/wrapped_as2650__min_tt_025C_3v30.lib
+      nom_ff_n40C_3v60: dir::../macros/AS2650/runs/latest/final/lib/nom_ff_n40C_3v60/wrapped_as2650__nom_ff_n40C_3v60.lib
+      nom_ss_125C_3v00: dir::../macros/AS2650/runs/latest/final/lib/nom_ss_125C_3v00/wrapped_as2650__nom_ss_125C_3v00.lib
+      nom_tt_025C_3v30: dir::../macros/AS2650/runs/latest/final/lib/nom_tt_025C_3v30/wrapped_as2650__nom_tt_025C_3v30.lib
+    instances:
+      wrapped_as2650:
+        location: [1250, 950]
+        orientation: N
+  bb:
+    gds:
+      - dir::../macros/BB/runs/latest/final/gds/bb.gds
+    lef:
+      - dir::../macros/BB/runs/latest/final/lef/bb.lef
+    pnl:
+      - dir::../macros/BB/runs/latest/final/pnl/bb.pnl.v
+    nl:
+      - dir::../macros/BB/runs/latest/final/nl/bb.nl.v
+    spef:
+      min_*: dir::../macros/BB/runs/latest/final/spef/min/bb.min.spef
+      nom_*: dir::../macros/BB/runs/latest/final/spef/nom/bb.nom.spef
+      max_*: dir::../macros/BB/runs/latest/final/spef/max/bb.max.spef
+    lib:
+      max_ff_n40C_3v60: dir::../macros/BB/runs/latest/final/lib/max_ff_n40C_3v60/bb__max_ff_n40C_3v60.lib
+      max_ss_125C_3v00: dir::../macros/BB/runs/latest/final/lib/max_ss_125C_3v00/bb__max_ss_125C_3v00.lib
+      max_tt_025C_3v30: dir::../macros/BB/runs/latest/final/lib/max_tt_025C_3v30/bb__max_tt_025C_3v30.lib
+      min_ff_n40C_3v60: dir::../macros/BB/runs/latest/final/lib/min_ff_n40C_3v60/bb__min_ff_n40C_3v60.lib
+      min_ss_125C_3v00: dir::../macros/BB/runs/latest/final/lib/min_ss_125C_3v00/bb__min_ss_125C_3v00.lib
+      min_tt_025C_3v30: dir::../macros/BB/runs/latest/final/lib/min_tt_025C_3v30/bb__min_tt_025C_3v30.lib
+      nom_ff_n40C_3v60: dir::../macros/BB/runs/latest/final/lib/nom_ff_n40C_3v60/bb__nom_ff_n40C_3v60.lib
+      nom_ss_125C_3v00: dir::../macros/BB/runs/latest/final/lib/nom_ss_125C_3v00/bb__nom_ss_125C_3v00.lib
+      nom_tt_025C_3v30: dir::../macros/BB/runs/latest/final/lib/nom_tt_025C_3v30/bb__nom_tt_025C_3v30.lib
+    instances:
+      bb:
+        location: [2200, 4200]
+        orientation: N
+
+PDN_MACRO_CONNECTIONS:
+  - "ram VDD VSS vdd vss"

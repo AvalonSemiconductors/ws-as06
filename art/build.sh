@@ -14,5 +14,6 @@ klayout -b -r ../gf180mcu/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd 
 echo "calma read avali.gds;load avali;lef write;" | magic -dnull -noconsole
 
 python3 make_gds.py --cellname deepai --boundary "0/0" "152/5" --foreground "81/0" --invert-alpha --threshold 196 --pixel-size 0.6 deepai.png deepai.gds
+klayout -b -r ../gf180mcu/gf180mcuD/libs.tech/klayout/tech/scripts/slots.drc -rd input=deepai.gds -rd output=deepai.gds
 klayout -b -r ../gf180mcu/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd decks="all,-antenna,-density" -rd input=deepai.gds -rd report=drc_results.lyrdb -rd run_mode=deep
 echo "calma read deepai.gds;load deepai;lef write;" | magic -dnull -noconsole
