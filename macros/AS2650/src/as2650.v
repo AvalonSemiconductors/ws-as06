@@ -228,13 +228,13 @@ wire [2:0] r1_a = {psl[4], 2'b01};
 wire [2:0] r2_a = {psl[4], 2'b10};
 wire [2:0] r3_a = {psl[4], 2'b11};
 assign la_data_out = {halted, regs[r3_a], regs[r2_a], regs[r1_a], regs[r0_a]};
-wire [15:0] mul_res = regs[r0_a] * regs[r1_a];
-/*wire [15:0] mul_res;
+//wire [15:0] mul_res = regs[r0_a] * regs[r1_a];
+wire [15:0] mul_res;
 multiplier multiplier(
 	.a(regs[r0_a]),
 	.b(regs[r1_a]),
 	.o(mul_res)
-);*/
+);
 wire [7:0] rrr = psl[3] ? {psl[0], instr_reg_v[7:1]} : {instr_reg_v[0], instr_reg_v[7:1]};
 wire [7:0] rrl = psl[3] ? {instr_reg_v[6:0], psl[0]} : {instr_reg_v[6:0], instr_reg_v[7]};
 

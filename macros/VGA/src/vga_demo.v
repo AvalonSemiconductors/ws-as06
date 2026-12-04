@@ -52,7 +52,12 @@ bitmap_source bitmap_source(
 
 wire active_area = display_on & !hpos[9] & (vpos >= 128 || hpos >= 128 || !bitmap_latched);
 wire [7:0] inv_frame = 255 - frame[7:0];
-wire [15:0] test1 = hpos[8:1] * (dir != 0 ? {8'h00, inv_frame} : {8'h00, frame[7:0]});
+wire [15:0] test1;
+multiplier4 multiplier(
+	.a(hpos[8:1]),
+	.b(dir != 0 ? {8'h00, inv_frame} : {8'h00, frame[7:0]}),
+	.o(test1)
+);
 assign argb = {8'hFF, test1[15:8], vpos[7:0], distance[8:1]} & {32{active_area}};
 
 

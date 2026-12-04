@@ -396,6 +396,114 @@ MACROS:
       bb:
         location: [2200, 4200]
         orientation: N
+  scrapcpu:
+    gds:
+      - dir::../macros/ScrapCPU/runs/latest/final/gds/scrapcpu.gds
+    lef:
+      - dir::../macros/ScrapCPU/runs/latest/final/lef/scrapcpu.lef
+    pnl:
+      - dir::../macros/ScrapCPU/runs/latest/final/pnl/scrapcpu.pnl.v
+    nl:
+      - dir::../macros/ScrapCPU/runs/latest/final/nl/scrapcpu.nl.v
+    spef:
+      min_*: dir::../macros/ScrapCPU/runs/latest/final/spef/min/scrapcpu.min.spef
+      nom_*: dir::../macros/ScrapCPU/runs/latest/final/spef/nom/scrapcpu.nom.spef
+      max_*: dir::../macros/ScrapCPU/runs/latest/final/spef/max/scrapcpu.max.spef
+    lib:
+      max_ff_n40C_3v60: dir::../macros/ScrapCPU/runs/latest/final/lib/max_ff_n40C_3v60/scrapcpu__max_ff_n40C_3v60.lib
+      max_ss_125C_3v00: dir::../macros/ScrapCPU/runs/latest/final/lib/max_ss_125C_3v00/scrapcpu__max_ss_125C_3v00.lib
+      max_tt_025C_3v30: dir::../macros/ScrapCPU/runs/latest/final/lib/max_tt_025C_3v30/scrapcpu__max_tt_025C_3v30.lib
+      min_ff_n40C_3v60: dir::../macros/ScrapCPU/runs/latest/final/lib/min_ff_n40C_3v60/scrapcpu__min_ff_n40C_3v60.lib
+      min_ss_125C_3v00: dir::../macros/ScrapCPU/runs/latest/final/lib/min_ss_125C_3v00/scrapcpu__min_ss_125C_3v00.lib
+      min_tt_025C_3v30: dir::../macros/ScrapCPU/runs/latest/final/lib/min_tt_025C_3v30/scrapcpu__min_tt_025C_3v30.lib
+      nom_ff_n40C_3v60: dir::../macros/ScrapCPU/runs/latest/final/lib/nom_ff_n40C_3v60/scrapcpu__nom_ff_n40C_3v60.lib
+      nom_ss_125C_3v00: dir::../macros/ScrapCPU/runs/latest/final/lib/nom_ss_125C_3v00/scrapcpu__nom_ss_125C_3v00.lib
+      nom_tt_025C_3v30: dir::../macros/ScrapCPU/runs/latest/final/lib/nom_tt_025C_3v30/scrapcpu__nom_tt_025C_3v30.lib
+    instances:
+      scrapcpu:
+        location: [2570, 4200]
+        orientation: N
+  wrapped_qcpu:
+    gds:
+      - dir::../macros/QCPU/runs/latest/final/gds/wrapped_qcpu.gds
+    lef:
+      - dir::../macros/QCPU/runs/latest/final/lef/wrapped_qcpu.lef
+    pnl:
+      - dir::../macros/QCPU/runs/latest/final/pnl/wrapped_qcpu.pnl.v
+    nl:
+      - dir::../macros/QCPU/runs/latest/final/nl/wrapped_qcpu.nl.v
+    spef:
+      min_*: dir::../macros/QCPU/runs/latest/final/spef/min/wrapped_qcpu.min.spef
+      nom_*: dir::../macros/QCPU/runs/latest/final/spef/nom/wrapped_qcpu.nom.spef
+      max_*: dir::../macros/QCPU/runs/latest/final/spef/max/wrapped_qcpu.max.spef
+    lib:
+      max_ff_n40C_3v60: dir::../macros/QCPU/runs/latest/final/lib/max_ff_n40C_3v60/wrapped_qcpu__max_ff_n40C_3v60.lib
+      max_ss_125C_3v00: dir::../macros/QCPU/runs/latest/final/lib/max_ss_125C_3v00/wrapped_qcpu__max_ss_125C_3v00.lib
+      max_tt_025C_3v30: dir::../macros/QCPU/runs/latest/final/lib/max_tt_025C_3v30/wrapped_qcpu__max_tt_025C_3v30.lib
+      min_ff_n40C_3v60: dir::../macros/QCPU/runs/latest/final/lib/min_ff_n40C_3v60/wrapped_qcpu__min_ff_n40C_3v60.lib
+      min_ss_125C_3v00: dir::../macros/QCPU/runs/latest/final/lib/min_ss_125C_3v00/wrapped_qcpu__min_ss_125C_3v00.lib
+      min_tt_025C_3v30: dir::../macros/QCPU/runs/latest/final/lib/min_tt_025C_3v30/wrapped_qcpu__min_tt_025C_3v30.lib
+      nom_ff_n40C_3v60: dir::../macros/QCPU/runs/latest/final/lib/nom_ff_n40C_3v60/wrapped_qcpu__nom_ff_n40C_3v60.lib
+      nom_ss_125C_3v00: dir::../macros/QCPU/runs/latest/final/lib/nom_ss_125C_3v00/wrapped_qcpu__nom_ss_125C_3v00.lib
+      nom_tt_025C_3v30: dir::../macros/QCPU/runs/latest/final/lib/nom_tt_025C_3v30/wrapped_qcpu__nom_tt_025C_3v30.lib
+    instances:
+      wrapped_qcpu:
+        location: [2100, 950]
+        orientation: N
+  wrapped_8x305:
+    gds:
+      - dir::../macros/S8x305/runs/latest/final/gds/wrapped_8x305.gds
+    lef:
+      - dir::../macros/S8x305/runs/latest/final/lef/wrapped_8x305.lef
+    pnl:
+      - dir::../macros/S8x305/runs/latest/final/pnl/wrapped_8x305.pnl.v
+    nl:
+      - dir::../macros/S8x305/runs/latest/final/nl/wrapped_8x305.nl.v
+    spef:
+      min_*: dir::../macros/S8x305/runs/latest/final/spef/min/wrapped_8x305.min.spef
+      nom_*: dir::../macros/S8x305/runs/latest/final/spef/nom/wrapped_8x305.nom.spef
+      max_*: dir::../macros/S8x305/runs/latest/final/spef/max/wrapped_8x305.max.spef
+    lib:
+      max_ff_n40C_3v60: dir::../macros/S8x305/runs/latest/final/lib/max_ff_n40C_3v60/wrapped_8x305__max_ff_n40C_3v60.lib
+      max_ss_125C_3v00: dir::../macros/S8x305/runs/latest/final/lib/max_ss_125C_3v00/wrapped_8x305__max_ss_125C_3v00.lib
+      max_tt_025C_3v30: dir::../macros/S8x305/runs/latest/final/lib/max_tt_025C_3v30/wrapped_8x305__max_tt_025C_3v30.lib
+      min_ff_n40C_3v60: dir::../macros/S8x305/runs/latest/final/lib/min_ff_n40C_3v60/wrapped_8x305__min_ff_n40C_3v60.lib
+      min_ss_125C_3v00: dir::../macros/S8x305/runs/latest/final/lib/min_ss_125C_3v00/wrapped_8x305__min_ss_125C_3v00.lib
+      min_tt_025C_3v30: dir::../macros/S8x305/runs/latest/final/lib/min_tt_025C_3v30/wrapped_8x305__min_tt_025C_3v30.lib
+      nom_ff_n40C_3v60: dir::../macros/S8x305/runs/latest/final/lib/nom_ff_n40C_3v60/wrapped_8x305__nom_ff_n40C_3v60.lib
+      nom_ss_125C_3v00: dir::../macros/S8x305/runs/latest/final/lib/nom_ss_125C_3v00/wrapped_8x305__nom_ss_125C_3v00.lib
+      nom_tt_025C_3v30: dir::../macros/S8x305/runs/latest/final/lib/nom_tt_025C_3v30/wrapped_8x305__nom_tt_025C_3v30.lib
+    instances:
+      wrapped_8x305:
+        location: [2900, 950]
+        orientation: N
+  lvdc:
+    gds:
+      - dir::../macros/LVDC/runs/latest/final/gds/lvdc.gds
+    lef:
+      - dir::../macros/LVDC/runs/latest/final/lef/lvdc.lef
+    pnl:
+      - dir::../macros/LVDC/runs/latest/final/pnl/lvdc.pnl.v
+    nl:
+      - dir::../macros/LVDC/runs/latest/final/nl/lvdc.nl.v
+    spef:
+      min_*: dir::../macros/LVDC/runs/latest/final/spef/min/lvdc.min.spef
+      nom_*: dir::../macros/LVDC/runs/latest/final/spef/nom/lvdc.nom.spef
+      max_*: dir::../macros/LVDC/runs/latest/final/spef/max/lvdc.max.spef
+    lib:
+      max_ff_n40C_3v60: dir::../macros/LVDC/runs/latest/final/lib/max_ff_n40C_3v60/lvdc__max_ff_n40C_3v60.lib
+      max_ss_125C_3v00: dir::../macros/LVDC/runs/latest/final/lib/max_ss_125C_3v00/lvdc__max_ss_125C_3v00.lib
+      max_tt_025C_3v30: dir::../macros/LVDC/runs/latest/final/lib/max_tt_025C_3v30/lvdc__max_tt_025C_3v30.lib
+      min_ff_n40C_3v60: dir::../macros/LVDC/runs/latest/final/lib/min_ff_n40C_3v60/lvdc__min_ff_n40C_3v60.lib
+      min_ss_125C_3v00: dir::../macros/LVDC/runs/latest/final/lib/min_ss_125C_3v00/lvdc__min_ss_125C_3v00.lib
+      min_tt_025C_3v30: dir::../macros/LVDC/runs/latest/final/lib/min_tt_025C_3v30/lvdc__min_tt_025C_3v30.lib
+      nom_ff_n40C_3v60: dir::../macros/LVDC/runs/latest/final/lib/nom_ff_n40C_3v60/lvdc__nom_ff_n40C_3v60.lib
+      nom_ss_125C_3v00: dir::../macros/LVDC/runs/latest/final/lib/nom_ss_125C_3v00/lvdc__nom_ss_125C_3v00.lib
+      nom_tt_025C_3v30: dir::../macros/LVDC/runs/latest/final/lib/nom_tt_025C_3v30/lvdc__nom_tt_025C_3v30.lib
+    instances:
+      lvdc:
+        location: [2900, 1300]
+        orientation: N
 
 PDN_MACRO_CONNECTIONS:
   - "ram VDD VSS vdd vss"

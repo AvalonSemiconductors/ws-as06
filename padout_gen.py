@@ -122,6 +122,11 @@ with open('librelane/macros/macros_3v3.yaml', 'r') as file:
 						width = float(line[1])
 						height = float(line[3])
 						for instance in macros[m]['instances']:
+							orientation = macros[m]['instances'][instance]['orientation']
+							if(orientation == 'E'):
+								aaa = width
+								width = height
+								height = aaa
 							location = macros[m]['instances'][instance]['location']
 							location[0] += text_margin
 							location[1] += text_margin

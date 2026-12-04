@@ -97,14 +97,65 @@ wire [31:0] s0 = regs[8];
 wire [31:0] s1 = regs[9];
 wire [31:0] a0 = regs[10];
 wire [31:0] a1 = regs[11];
+wire [31:0] a2 = regs[12];
+wire [31:0] a3 = regs[13];
+wire [31:0] a4 = regs[14];
+wire [31:0] a5 = regs[15];
+wire [31:0] a6 = regs[16];
+wire [31:0] a7 = regs[17];
+
+wire [31:0] x0 = regs[0];
+wire [31:0] x1 = regs[1];
+wire [31:0] x2 = regs[2];
+wire [31:0] x3 = regs[3];
+wire [31:0] x4 = regs[4];
+wire [31:0] x5 = regs[5];
+wire [31:0] x6 = regs[6];
+wire [31:0] x7 = regs[7];
+wire [31:0] x8 = regs[8];
+wire [31:0] x9 = regs[9];
+wire [31:0] x10 = regs[10];
+wire [31:0] x11 = regs[11];
+wire [31:0] x12 = regs[12];
+wire [31:0] x13 = regs[13];
+wire [31:0] x14 = regs[14];
+wire [31:0] x15 = regs[15];
+wire [31:0] x16 = regs[16];
+wire [31:0] x17 = regs[17];
+wire [31:0] x18 = regs[18];
+wire [31:0] x19 = regs[19];
+wire [31:0] x20 = regs[20];
+wire [31:0] x21 = regs[21];
+wire [31:0] x22 = regs[22];
+wire [31:0] x23 = regs[23];
+wire [31:0] x24 = regs[24];
+wire [31:0] x25 = regs[25];
+wire [31:0] x26 = regs[26];
+wire [31:0] x27 = regs[27];
+wire [31:0] x28 = regs[28];
+wire [31:0] x29 = regs[29];
+wire [31:0] x30 = regs[30];
+wire [31:0] x31 = regs[31];
 `endif
 
 wire [31:0] aluIn1 = isJAL || isAUIPC ? prev_PC : (isAtomic ? mem_buffer : rs1);
 wire [31:0] aluIn2 = isStore ? Simm : (isALUreg || isBranch || isAtomic ? rs2 : (isAUIPC ? Uimm : Iimm));
 wire [31:0] XOR = aluIn1 ^ aluIn2;
-wire [31:0] plus = aluIn2 + aluIn1;
+//wire [31:0] plus = aluIn2 + aluIn1;
+wire [31:0] plus;
+adder adder(
+	.a(aluIn2),
+	.b(aluIn1),
+	.o(plus)
+);
 wire EQ = XOR == 0;
-wire [32:0] minus = {1'b1, ~aluIn2} + {1'b0, aluIn1} + 33'b1;
+//wire [32:0] minus = {1'b1, ~aluIn2} + {1'b0, aluIn1} + 33'b1;
+wire [32:0] minus;
+subtractor subtractor(
+	.a({1'b1, ~aluIn2}),
+	.b({1'b0, aluIn1}),
+	.o(minus)
+);
 wire LT = minus[32];
 wire LTS = (aluIn1[31] ^ aluIn2[31]) ? aluIn1[31] : minus[32];
 wire [4:0] shift_amount = isALUreg ? rs2[4:0] : ireg[24:20];
@@ -113,11 +164,9 @@ wire m2s = (funct3 == 3'b000 || funct3 == 3'b001) && rs2[31];
 wire [31:0] rs1_inv = (~rs1) + 1;
 wire [31:0] rs2_inv = (~rs2) + 1;
 
-reg [63:0] mul_shifter;
 reg [63:0] div_shifter;
 reg [31:0] div_res;
 reg [4:0] div_counter;
-wire [63:0] mul = div_shifter;
 wire is_mul = !funct3[2];
 wire is_div = !is_mul;
 
@@ -128,6 +177,21 @@ wire muldiv_signed1 = is_div ? signed_div & rs1[31] : m1s;
 wire muldiv_signed2 = is_div ? signed_div & rs2[31] : m2s;
 wire [31:0] muldivi1 = muldiv_signed1 ? rs1_inv : rs1;
 wire [31:0] muldivi2 = muldiv_signed2 ? rs2_inv : rs2;
+wire [32:0] div_minus;
+subtractor div_subtractor(
+	.a({1'b1, div_shifter[62:31]}),
+	.b({1'b0, ~muldivi2}),
+	.o(div_minus)
+);
+
+wire [63:0] mul;
+multiplier6 multiplier(
+	.clk(clk_i),
+	.rst(!rst_n),
+	.a(muldivi1),
+	.b(muldivi2),
+	.o(mul)
+);
 
 wire [31:0] mod_res = div_shifter[63:32];
 wire is_muldiv = funct7 == 1 && isALUreg;
@@ -331,7 +395,7 @@ localparam ATOMIC = 5;
 
 wire irq_check = mem_state == 1 && io_size == 3 && ifetch;
 
-wire div_ge = div_shifter[62:31] >= muldivi2;
+wire div_ge = !div_minus[32];
 
 always @(posedge clk_i) begin
 	regs[0] <= 0;
@@ -389,7 +453,6 @@ always @(posedge clk_i) begin
 		port_val <= 0;
 		mem_buffer <= 0;
 		reservation_slot <= 0;
-		mul_shifter <= 0;
 		div_shifter <= 0;
 		div_res <= 0;
 		div_counter <= 0;
@@ -555,10 +618,7 @@ always @(posedge clk_i) begin
 							end
 						end else if(is_muldiv) begin
 							if(is_mul) begin
-								div_shifter <= 0;
-								div_res <= muldivi1;
-								mul_shifter <= {32'h0, muldivi2};
-								state <= MUL;
+								state <= MULDIV2;
 							end else begin
 								div_counter <= 0;
 								div_shifter <= {32'h0, muldivi1};
@@ -613,20 +673,15 @@ always @(posedge clk_i) begin
 						end
 					end
 				end
-				MUL: begin
-					mul_shifter <= {mul_shifter[62:0], 1'b0};
-					div_res <= {1'b0, div_res[31:1]};
-					if(div_res[0]) begin
-						div_shifter <= div_shifter + mul_shifter;
-					end
-					state <= div_res == 0 ? MULDIV2 : MUL;
-				end
 				DIV1: begin
 					div_res <= {div_res[30:0], div_ge};
-					if(div_ge) div_shifter <= {div_shifter[62:31] - muldivi2, div_shifter[30:0], 1'b0};
+					if(div_ge) div_shifter <= {div_minus, div_shifter[30:0], 1'b0};
 					else div_shifter <= {div_shifter[62:0], 1'b0};
 					div_counter <= div_counter + 1;
 					state <= div_counter == 31 ? MULDIV2 : DIV1;
+				end
+				MUL: begin
+					state <= MULDIV2;
 				end
 				MULDIV2: begin
 					div_res <= ALUout;

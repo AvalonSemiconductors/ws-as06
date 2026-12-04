@@ -162,7 +162,7 @@ KLAYOUT_DRC_THREADS: 1
 KLAYOUT_DRC_OPTIONS:
   decks: "all,-antenna,-density,-cup" # disable CUP for now
   variant: ref::$PDK
-  workers: max
+  workers: 4
 
 KLAYOUT_DENSITY_OPTIONS:
   decks: "density"

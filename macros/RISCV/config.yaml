@@ -6,7 +6,7 @@ meta:
     +Checker.MagicDRC: Checker.KLayoutAntenna
 
 DESIGN_NAME: riscv
-VERILOG_FILES: ["dir::src/cpu.v", "dir::src/wrapped_cpu.v", "dir::src/uart.v"]
+VERILOG_FILES: ["dir::src/cpu.v", "dir::src/wrapped_cpu.v", "dir::src/uart.v", "dir::src/adder.v", "dir::src/subtractor.v", "dir::src/multiplier.v"]
 CLOCK_PERIOD: 20
 DIE_AREA: [0, 0, 610, 1090]
 DESIGN_REPAIR_TIE_FANOUT: true

@@ -226,21 +226,17 @@ define_pdn_grid \
 add_pdn_connect \
     -grid sram_macro \
     -layers "$::env(PDN_VERTICAL_LAYER) $::env(PDN_HORIZONTAL_LAYER)"
-
-add_pdn_connect \
-    -grid sram_macro \
-    -layers "$::env(PDN_HORIZONTAL_LAYER) Metal3"
     
 add_pdn_connect \
     -grid sram_macro \
-    -layers "Metal4 Metal3"
+    -layers "$::env(PDN_VERTICAL_LAYER) Metal3"
 
 add_pdn_stripe \
     -grid sram_macro \
-    -layer Metal4 \
-    -width 1.36 \
-    -offset 0.68 \
+    -layer "$::env(PDN_VERTICAL_LAYER)" \
+    -width 2.0 \
+    -offset 28.0 \
     -spacing 0.28 \
-    -pitch 300.0 \
+    -pitch 300 \
     -starts_with GROUND \
     -number_of_straps 7
