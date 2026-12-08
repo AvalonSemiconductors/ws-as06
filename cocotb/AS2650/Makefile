@@ -9,6 +9,7 @@ VERILOG_SOURCES += $(PWD)/tb.v
 VERILOG_SOURCES += $(PWD)/W25Q128JVxIM.v
 VERILOG_SOURCES += $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/verilog/gf180mcu_as_sc_mcu7t3v3.v
 VERILOG_SOURCES += $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_ocd_sc_rt12t3v3/verilog/gf180mcu_ocd_sc_rt12t3v3.v
+VERILOG_SOURCES += $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.v
 VERILOG_SOURCES += $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_ocd_io/verilog/gf180mcu_ocd_io.v
 VERILOG_SOURCES += $(PWD)/../../ip/gf180mcu_ws_ip__qrcode_id/vh/gf180mcu_ws_ip__qrcode_id.v
 VERILOG_SOURCES += $(PWD)/../../ip/gf180mcu_ws_ip__project_id/vh/gf180mcu_ws_ip__project_id.v

@@ -11,10 +11,10 @@ module wrapped_as2650(
 	output [45:0] io_out,
 	output [45:0] io_oe,
 	
-	output [8:0] ram_addr,
+	output [9:0] ram_addr,
 	output [7:0] ram_d,
 	output [15:0] ram_we,
-	input [127:0] ram_q,
+	input [31:0] ram_q,
 	
 	output [11:0] dac
 );
@@ -157,12 +157,12 @@ boot_rom boot_rom(
 	.last_addr(addr_latched),
 	.bus_out(rom_bus_in),
 	.ram_start(0),
-	.ram_end(8191),
+	.ram_end(4095),
 	.cs_port(0)
 );
 wire cpu_hidden_rom_enable;
-wire [3:0] ram_byte = addr_latched[3:0];
-assign ram_addr = requested_addr[12:4];
+wire [1:0] ram_byte = addr_latched[1:0];
+assign ram_addr = requested_addr[11:2];
 reg [7:0] ram_bus_in;
 always @(*) begin
 	case(ram_byte)
@@ -170,18 +170,6 @@ always @(*) begin
 		1: ram_bus_in = ram_q[15:8];
 		2: ram_bus_in = ram_q[23:16];
 		3: ram_bus_in = ram_q[31:24];
-		4: ram_bus_in = ram_q[39:32];
-		5: ram_bus_in = ram_q[47:40];
-		6: ram_bus_in = ram_q[55:48];
-		7: ram_bus_in = ram_q[63:56];
-		8: ram_bus_in = ram_q[71:64];
-		9: ram_bus_in = ram_q[79:72];
-		10: ram_bus_in = ram_q[87:80];
-		11: ram_bus_in = ram_q[95:88];
-		12: ram_bus_in = ram_q[103:96];
-		13: ram_bus_in = ram_q[111:104];
-		14: ram_bus_in = ram_q[119:112];
-		15: ram_bus_in = ram_q[127:120];
 	endcase
 end
 wire [7:0] bus_in = cpu_hidden_rom_enable ? rom_bus_in : ram_bus_in;

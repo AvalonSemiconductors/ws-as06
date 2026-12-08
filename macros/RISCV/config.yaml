@@ -8,7 +8,7 @@ meta:
 DESIGN_NAME: riscv
 VERILOG_FILES: ["dir::src/cpu.v", "dir::src/wrapped_cpu.v", "dir::src/uart.v", "dir::src/adder.v", "dir::src/subtractor.v", "dir::src/multiplier.v"]
 CLOCK_PERIOD: 20
-DIE_AREA: [0, 0, 610, 1090]
+DIE_AREA: [0, 0, 700, 1050]
 DESIGN_REPAIR_TIE_FANOUT: true
 DIODE_ON_PORTS: both
 RUN_MAGIC_DRC: true

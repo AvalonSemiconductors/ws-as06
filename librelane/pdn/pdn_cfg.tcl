@@ -202,41 +202,38 @@ add_pdn_connect \
     -grid macro \
     -layers "$::env(PDN_VERTICAL_LAYER) $::env(PDN_HORIZONTAL_LAYER)"
 
-puts "$::env(SRAM_DEFINE)"
-if { [info exists ::env(SRAM_DEFINE)] } {
-    #if {$::env(SRAM_DEFINE) == "SRAM_gf180mcu_ocd_ip_sram"} {
-        # Config for 3V3 SRAM
-        #source [file join [file dirname [info script]] "pdn_3v3_sram.tcl"]
-    #} else {
-        # Config for 5V SRAM
-        #source [file join [file dirname [info script]] "pdn_5v_sram.tcl"]
-    #}
-} else {
-    # Config for 5V SRAM
-    #source [file join [file dirname [info script]] "pdn_5v_sram.tcl"]
-}
-
 define_pdn_grid \
     -macro \
-    -instances "ram" \
-    -name sram_macro \
+    -instances {sram_0 sram_1 sram_2 sram_3} \
+    -name sram_macros_NS \
     -starts_with POWER \
     -halo "$::env(PDN_HORIZONTAL_HALO) $::env(PDN_VERTICAL_HALO)"
 
 add_pdn_connect \
-    -grid sram_macro \
+    -grid sram_macros_NS \
     -layers "$::env(PDN_VERTICAL_LAYER) $::env(PDN_HORIZONTAL_LAYER)"
-    
+
 add_pdn_connect \
-    -grid sram_macro \
+    -grid sram_macros_NS \
     -layers "$::env(PDN_VERTICAL_LAYER) Metal3"
 
+# Add stripes on W/E edges of SRAM
 add_pdn_stripe \
-    -grid sram_macro \
-    -layer "$::env(PDN_VERTICAL_LAYER)" \
-    -width 2.0 \
-    -offset 28.0 \
+    -grid sram_macros_NS \
+    -layer Metal4 \
+    -width 1.36 \
+    -offset 0.68 \
     -spacing 0.28 \
-    -pitch 300 \
+    -pitch 298.30 \
     -starts_with GROUND \
-    -number_of_straps 7
+    -number_of_straps 2
+
+add_pdn_stripe \
+    -grid sram_macros_NS \
+    -layer Metal4 \
+    -width 4.00 \
+    -offset 50.80 \
+    -spacing 0.28 \
+    -pitch 48.86 \
+    -starts_with GROUND \
+    -number_of_straps 5

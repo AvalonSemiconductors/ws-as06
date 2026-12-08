@@ -722,7 +722,7 @@ module chip_top #(
 		.dac(dac_bb)
 	);
 	
-	wire [8:0] ram_addr;
+	/*wire [8:0] ram_addr;
 	wire [7:0] ram_d;
 	wire [15:0] ram_we;
 	wire [127:0] ram_q;
@@ -736,6 +736,63 @@ module chip_top #(
 		.we(ram_we),
 		.clk(clk_PAD2CORE),
 		.q(ram_q)
+	);*/
+	wire [9:0] ram_addr;
+	wire [7:0] ram_d;
+	wire [3:0] ram_we;
+	wire [31:0] ram_q;
+	wire sram_cen = !(design_sel == 5'h1A && io_in_buffered[0]);
+	gf180mcu_ocd_ip_sram__sram1024x8m8wm1 sram_0(
+	`ifdef USE_POWER_PINS
+		.VSS(VSS),
+		.VDD(VDD),
+	`endif
+		.CLK(clk_PAD2CORE),
+		.CEN(sram_cen),
+		.GWEN(!ram_we[0]),
+		.WEN(8'h00),
+		.A(ram_addr),
+		.D(ram_d),
+		.Q(ram_q[7:0])
+	);
+	gf180mcu_ocd_ip_sram__sram1024x8m8wm1 sram_1(
+	`ifdef USE_POWER_PINS
+		.VSS(VSS),
+		.VDD(VDD),
+	`endif
+		.CLK(clk_PAD2CORE),
+		.CEN(sram_cen),
+		.GWEN(!ram_we[1]),
+		.WEN(8'h00),
+		.A(ram_addr),
+		.D(ram_d),
+		.Q(ram_q[15:8])
+	);
+	gf180mcu_ocd_ip_sram__sram1024x8m8wm1 sram_2(
+	`ifdef USE_POWER_PINS
+		.VSS(VSS),
+		.VDD(VDD),
+	`endif
+		.CLK(clk_PAD2CORE),
+		.CEN(sram_cen),
+		.GWEN(!ram_we[2]),
+		.WEN(8'h00),
+		.A(ram_addr),
+		.D(ram_d),
+		.Q(ram_q[23:16])
+	);
+	gf180mcu_ocd_ip_sram__sram1024x8m8wm1 sram_3(
+	`ifdef USE_POWER_PINS
+		.VSS(VSS),
+		.VDD(VDD),
+	`endif
+		.CLK(clk_PAD2CORE),
+		.CEN(sram_cen),
+		.GWEN(!ram_we[3]),
+		.WEN(8'h00),
+		.A(ram_addr),
+		.D(ram_d),
+		.Q(ram_q[31:24])
 	);
 	
 	wrapped_as2650 wrapped_as2650(
@@ -810,6 +867,7 @@ module chip_top #(
 	(* keep *) avali avali ();
 	(* keep *) deepai deepai ();
 	(* keep *) td td ();
+	(* keep *) logo logo ();
 	
 	// Do not remove, necessary for tapeout
 	(* keep *) gf180mcu_ws_ip__qrcode_id qrcode_id ();

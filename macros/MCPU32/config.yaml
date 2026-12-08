@@ -8,7 +8,7 @@ meta:
 DESIGN_NAME: wrapped_mcpu
 VERILOG_FILES: ["dir::src/wrapped_mcpu.v", "dir::src/mcpu.v"]
 CLOCK_PERIOD: 20
-DIE_AREA: [0, 0, 485, 355]
+DIE_AREA: [0, 0, 500, 330]
 RUN_MAGIC_DRC: true
 SYNTH_STRATEGY: AREA 0
 PL_RESIZER_SETUP_SLACK_MARGIN: 0.25

@@ -105,6 +105,20 @@ MACROS:
       avali:
         location: [550, 4200]
         orientation: N
+  logo:
+    gds:
+      - dir::../art/logo.gds
+    lef:
+      - dir::../art/logo.lef
+    vh:
+      - dir::../art/logo.v
+    lib:
+      "*":
+        - dir::../art/logo.lib
+    instances:
+      logo:
+        location: [3020, 1300]
+        orientation: N
   apad:
     gds:
       - dir::../macros/Analog/pad/gds/apad.gds
@@ -179,7 +193,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/RISCV/runs/latest/final/lib/nom_tt_025C_3v30/riscv__nom_tt_025C_3v30.lib
     instances:
       riscv:
-        location: [550, 600]
+        location: [550, 500]
         orientation: N
   vga:
     gds:
@@ -260,7 +274,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/USB/runs/latest/final/lib/nom_tt_025C_3v30/usb__nom_tt_025C_3v30.lib
     instances:
       usb:
-        location: [1050, 4200]
+        location: [1050, 4300]
         orientation: N
   fl_vga3:
     gds:
@@ -301,7 +315,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/MCPU32/runs/latest/final/lib/nom_tt_025C_3v30/wrapped_mcpu__nom_tt_025C_3v30.lib
     instances:
       wrapped_mcpu:
-        location: [1595, 4200]
+        location: [1580, 4300]
         orientation: N
   td:
     gds:
@@ -329,19 +343,35 @@ MACROS:
         - dir::../FeatherLaneStuff/fl_rv32i.lib
     instances:
       fl_rv32i:
-        location: [1800, 2800]
+        location: [2000, 2800]
         orientation: N
-  SP6TSRAM_512x128_16we:
+  gf180mcu_ocd_ip_sram__sram1024x8m8wm1:
     gds:
-      - dir::../macros/RAM/gds/SP6TSRAM_512x128_16we.gds
+      - dir::../gf180mcu/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.gds
     lef:
-      - dir::../macros/RAM/lef/SP6TSRAM_512x128_16we.lef
+      - dir::../gf180mcu/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.lef
     vh:
-      - dir::../macros/RAM/verilog/SP6TSRAM_512x128_16we.v
+      - dir::../gf180mcu/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__blackbox_pp.v
+    lib:
+      "*_tt_025C_3v30":
+        - dir::../gf180mcu/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib
+      "*_ff_n40C_3v60":
+        - dir::../gf180mcu/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ff_n40C_3v60.lib
+      "*_ss_125C_3v00":
+        - dir::../gf180mcu/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ss_125C_3v00.lib
     instances:
-      ram:
-        location: [1250, 600]
-        orientation: N
+      sram_0:
+        location: [2100, 500]
+        orientation: S
+      sram_1:
+        location: [2405, 500]
+        orientation: S
+      sram_2:
+        location: [2710, 500]
+        orientation: S
+      sram_3:
+        location: [3015, 500]
+        orientation: S
   wrapped_as2650:
     gds:
       - dir::../macros/AS2650/runs/latest/final/gds/wrapped_as2650.gds
@@ -367,7 +397,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/AS2650/runs/latest/final/lib/nom_tt_025C_3v30/wrapped_as2650__nom_tt_025C_3v30.lib
     instances:
       wrapped_as2650:
-        location: [1250, 950]
+        location: [1350, 750]
         orientation: N
   bb:
     gds:
@@ -394,7 +424,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/BB/runs/latest/final/lib/nom_tt_025C_3v30/bb__nom_tt_025C_3v30.lib
     instances:
       bb:
-        location: [2200, 4200]
+        location: [2200, 4300]
         orientation: N
   scrapcpu:
     gds:
@@ -421,7 +451,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/ScrapCPU/runs/latest/final/lib/nom_tt_025C_3v30/scrapcpu__nom_tt_025C_3v30.lib
     instances:
       scrapcpu:
-        location: [2570, 4200]
+        location: [2570, 4300]
         orientation: N
   wrapped_qcpu:
     gds:
@@ -448,7 +478,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/QCPU/runs/latest/final/lib/nom_tt_025C_3v30/wrapped_qcpu__nom_tt_025C_3v30.lib
     instances:
       wrapped_qcpu:
-        location: [2100, 950]
+        location: [2300, 1115]
         orientation: N
   wrapped_8x305:
     gds:
@@ -475,7 +505,7 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/S8x305/runs/latest/final/lib/nom_tt_025C_3v30/wrapped_8x305__nom_tt_025C_3v30.lib
     instances:
       wrapped_8x305:
-        location: [2900, 950]
+        location: [2700, 2000]
         orientation: N
   lvdc:
     gds:
@@ -502,8 +532,11 @@ MACROS:
       nom_tt_025C_3v30: dir::../macros/LVDC/runs/latest/final/lib/nom_tt_025C_3v30/lvdc__nom_tt_025C_3v30.lib
     instances:
       lvdc:
-        location: [2900, 1300]
+        location: [2000, 2000]
         orientation: N
 
 PDN_MACRO_CONNECTIONS:
-  - "ram VDD VSS vdd vss"
+  - "sram_0 VDD VSS VDD VSS"
+  - "sram_1 VDD VSS VDD VSS"
+  - "sram_2 VDD VSS VDD VSS"
+  - "sram_3 VDD VSS VDD VSS"

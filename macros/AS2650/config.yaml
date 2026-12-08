@@ -8,7 +8,7 @@ meta:
 DESIGN_NAME: wrapped_as2650
 VERILOG_FILES: ["dir::src/as2650.v", "dir::src/wrapped_as2650.v", "dir::src/boot_rom.v", "dir::src/IO_Block/gpios.v", "dir::src/IO_Block/serial_ports.v", "dir::src/IO_Block/spi.v", "dir::src/IO_Block/timers.v", "dir::src/IO_Block/uart.v", "dir::src/multiplier.v"]
 CLOCK_PERIOD: 19
-DIE_AREA: [0, 0, 700, 700]
+DIE_AREA: [0, 0, 650, 770]
 RUN_MAGIC_DRC: true
 SYNTH_STRATEGY: DELAY 4
 PL_RESIZER_SETUP_SLACK_MARGIN: 0.25
